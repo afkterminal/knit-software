@@ -1,5 +1,32 @@
 # Loop knitwear studio demo
 
+## Windows app launcher
+
+Double-click **`LoopStudio.exe`** to start the app in your default browser. The executable contains all three application files and runs offline, without Node.js, installation or administrator access. It requires Windows with .NET Framework 4.x (normally available on Windows 10/11) and a modern browser such as Edge or Chrome.
+
+The launcher serves embedded files only on `http://127.0.0.1:4174/`. It stays in the Windows notification area: right-click its icon to **Open Loop Studio** or **Quit Loop Studio**. Launching the executable again reopens the running app. Closing the browser tab does not stop the launcher. Save your work before quitting.
+
+Browser data stays on this computer, in this browser profile. The launcher uses a different browser origin from `localhost:4173` and direct file access: export JSON from your previous demo and import it into the launcher to transfer existing work. It does not upload or synchronize projects.
+
+`LoopStudio.exe` is an unsigned demo build. Its complete C# source and build script are in `launcher/`. Rebuild after changing the web application files:
+
+```powershell
+node .\launcher\build.cjs
+```
+
+Node.js is needed only by this development build script, not to run the executable.
+
+To run the embedded-server self-test without opening the browser or tray UI:
+
+```powershell
+$testReport = Join-Path $env:TEMP 'loop-launcher-test.txt'
+$testProcess = Start-Process -FilePath '.\LoopStudio.exe' -ArgumentList '--self-test', ('"' + $testReport + '"') -WindowStyle Hidden -Wait -PassThru
+Get-Content -LiteralPath $testReport
+if ($testProcess.ExitCode -ne 0) { throw 'Launcher self-test failed' }
+```
+
+## Browser-only startup
+
 Open `index.html` directly in Microsoft Edge or Chrome on Windows. The application needs no installation, internet connection, external fonts, libraries, or cloud services.
 
 For local browser serving, run `node server.js` (or `npm start`) and open http://localhost:4173. The server binds only to the local computer. The same three static application files can be hosted on a company web server for online access. This demo has no shared backend, authentication, multiuser synchronization, or machine connection. Online and offline copies do not synchronize automatically.
@@ -34,6 +61,6 @@ For local browser serving, run `node server.js` (or `npm start`) and open http:/
 
 Run `npm test` (or `node checks.cjs`) for domain, validation, rendering, save/reload, export and chart-edit smoke checks. Run `npm run check` for JavaScript syntax checks. These checks use a minimal DOM stub; they do not verify browser layout, actual browser downloads or the print dialog.
 
-No third-party runtime dependencies or assets. All application source is present here; no third-party code license is applied to the company's authored code. Project schema version is 1. Before a production release, separate domain calculations from rendering, add immutable revisions, automated domain/import/export tests, access controls, and documented backup/restore procedures.
+The web application has no third-party libraries or assets. The optional executable uses Windows .NET Framework libraries; the optional development server uses Node.js. All application and launcher source is present here; no third-party code license is applied to the company's authored code. Project schema version is 1. Before a production release, separate domain calculations from rendering, add immutable revisions, automated domain/import/export tests, access controls, and documented backup/restore procedures.
 
 STOLL reference: https://www.stoll.com/en/products-and-solutions/software/create-family/kinnovation-create-plus/
