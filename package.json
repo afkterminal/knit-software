@@ -1,0 +1,1 @@
+{"name":"loop-knitwear-demo","version":"0.1.0","private":true,"description":"Company-owned offline-capable knitwear design demo","scripts":{"start":"node server.js","check":"node --check app.js && node --check server.js","test":"node checks.cjs"}}
